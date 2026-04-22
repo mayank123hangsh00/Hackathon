@@ -5,5 +5,6 @@ export default defineConfig({
   format: "esm",
   outDir: "./dist",
   clean: true,
-  noExternal: [/@my-better-t-app\/.*/],
+  // Bundle workspace packages AND drizzle-orm so Render doesn't need root node_modules
+  noExternal: [/@my-better-t-app\/.*/, /drizzle-orm.*/],
 });
