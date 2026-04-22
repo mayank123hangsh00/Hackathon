@@ -25,10 +25,19 @@ app.use(logger());
 app.use(
   "/*",
   cors({
-    origin: env.CORS_ORIGIN,
+    origin: (origin) => {
+      // Allow wildcard or specific origin
+      if (env.CORS_ORIGIN === "*") return origin;
+      return env.CORS_ORIGIN === origin ? origin : null;
+    },
     allowMethods: ["GET", "POST", "OPTIONS"],
   }),
 );
+
+app.onError((err, c) => {
+  console.error("❌ SERVER ERROR:", err);
+  return c.json({ error: "Internal Server Error", message: err.message }, 500);
+});
 
 app.get("/", (c) => {
   return c.text("OK");
