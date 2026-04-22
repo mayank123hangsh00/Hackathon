@@ -155,3 +155,36 @@ recoding-assignment/
 - `npm run db:generate` — Generate database client/types
 - `npm run db:migrate` — Run database migrations
 - `npm run db:studio` — Open database studio UI
+
+## 🌐 Production Deployment
+
+This project is deployed using a split-stack architecture:
+
+| Service | Platform | Purpose |
+|---------|----------|---------|
+| Frontend (`apps/web`) | [Vercel](https://vercel.com) | Next.js App Router, static + SSR |
+| Backend (`apps/server`) | [Render](https://render.com) | Hono API server, file storage, DB writes |
+| Database | [Supabase](https://supabase.com) | PostgreSQL (via Session Pooler for IPv4) |
+| Transcription | [AssemblyAI](https://www.assemblyai.com) | Async speaker diarization & transcript |
+
+### Environment Variables
+
+#### Backend — Render (`apps/server`)
+
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | Supabase **Session Pooler** connection string (use port `5432` on `pooler.supabase.com`) |
+| `ASSEMBLYAI_API_KEY` | Your AssemblyAI API key |
+| `CORS_ORIGIN` | `*` to allow all origins, or your Vercel URL |
+| `NODE_ENV` | `production` |
+
+> **Note:** Use the Supabase **Session Pooler** URL (not the Direct connection) when deploying to Render. The direct connection uses IPv6 which is not supported on Render's network.
+
+#### Frontend — Vercel (`apps/web`)
+
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SERVER_URL` | Your Render backend URL (e.g. `https://hackathon-ise9.onrender.com`) |
+
+> **Note:** Do NOT add backend secrets (`DATABASE_URL`, `ASSEMBLYAI_API_KEY`) to Vercel. They are server-only and will expose sensitive credentials to the browser.
+
