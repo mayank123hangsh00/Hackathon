@@ -2,6 +2,20 @@
 
 An assignment for building a reliable chunking setup that ensures recording data stays accurate in all cases — no data loss, no silent failures.
 
+## 🚀 Live Demo
+
+- **Frontend (Vercel):** [https://hackathon-web-git-main-mayank-hangshoos-projects.vercel.app/](https://hackathon-web-git-main-mayank-hangshoos-projects.vercel.app/)
+- **Backend (Render):** [https://hackathon-ise9.onrender.com](https://hackathon-ise9.onrender.com)
+
+## ✨ Project Highlights
+
+- **100% Data Integrity:** Chunks are saved to OPFS before upload, ensuring zero data loss on tab close.
+- **Auto-Reconciliation:** Client automatically detects missing chunks in the bucket and re-uploads from OPFS.
+- **Asynchronous Processing:** Transcription uses a non-blocking Submit & Poll architecture to prevent browser timeouts.
+- **Scalable Performance:** Designed to handle 300,000 requests at 5,000 req/s as verified by k6 load tests.
+- **Modern Tech Stack:** Built with Next.js, Hono, Bun, Drizzle ORM, and Supabase.
+
+
 ## How It Works
 
 ```
